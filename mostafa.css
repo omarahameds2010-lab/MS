@@ -414,6 +414,35 @@
 .mp-btn-green { background: var(--mp-green); box-shadow: 0 6px 0 var(--mp-green-deep), 0 14px 26px rgba(0, 0, 0, 0.18); }
 .mp-btn-green:active { box-shadow: 0 2px 0 var(--mp-green-deep); }
 
+.mp-btn-gold {
+  background: linear-gradient(135deg, #e6b94d, #c9962b);
+  box-shadow: 0 6px 0 #9c741d, 0 14px 26px rgba(0, 0, 0, 0.2);
+}
+.mp-btn-gold:active { box-shadow: 0 2px 0 #9c741d; }
+
+.mp-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 9px 0;
+  word-break: break-word;
+}
+.mp-contact-line .mp-ic {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background: var(--mp-chip-bg);
+}
+.mp-contact-line a { color: inherit; text-decoration: none; }
+.mp-contact-line a:hover { text-decoration: underline; }
+
 .mp-btn-ghost {
   background: transparent;
   color: var(--color-text) !important;
