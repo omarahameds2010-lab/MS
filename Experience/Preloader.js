@@ -16,11 +16,13 @@ export default class Preloader extends EventEmitter{
         this.world = this.experience.world;
         this.device = this.sizes.device;
 
-        if(this.sizes.width > 580){
-            document.querySelector(".hero-main-description").textContent = "Aspiring Software Developer | Computer Science Student";
-        }else{
-            document.querySelector(".hero-main-description").textContent = "Aspiring Software Developer";
-        }                                                                   
+        const mpTagline = "High School Student | Youth Ambassador | Research & STEM Enthusiast | Aspiring Engineer & Computer Scientist";
+        const mpDesc = document.querySelector(".hero-main-description");
+        if (mpDesc) {
+            mpDesc.textContent = this.sizes.width > 580
+                ? mpTagline
+                : "Youth Ambassador | Research & STEM | Future Engineer";
+        }
 
         this.sizes.on("switchdevice",(device)=>{
             this.device = device;
