@@ -31,6 +31,8 @@ function replaceOnce(find, replacement, label) {
 
 replaceOnce("<title>Venka Tesan</title>", "<title>Mostafa Yasser Fawzy — Portfolio</title>", "title");
 html = html.split("Venka.svg").join("mostafa.svg");
+// Use a relative favicon so it also resolves on GitHub Pages sub-paths.
+html = html.replace('href="/mostafa.svg"', 'href="./mostafa.svg"');
 console.log("✔ favicon/logo references");
 
 replaceOnce(
@@ -104,7 +106,7 @@ const galleryCards = IMAGES.map(([, file, caption, cat], i) => `
             <button class="mp-cert" data-cat="${cat}" aria-label="Open certificate: ${caption.replace(/<[^>]+>/g, "")}">
               <span class="mp-cert-imgwrap">
                 <span class="mp-cert-badge ${cat === "moment" ? "is-moment" : ""}">${cat === "moment" ? "Moment" : "Certificate"}</span>
-                <img src="/certificates/${file}" alt="${caption.replace(/&amp;/g, "&")}" loading="lazy" decoding="async">
+                <img data-mp-src="certificates/${file}" alt="${caption.replace(/&amp;/g, "&")}" loading="lazy" decoding="async">
               </span>
               <figcaption>${caption}</figcaption>
             </button>`).join("\n");

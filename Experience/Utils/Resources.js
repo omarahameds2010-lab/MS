@@ -3,6 +3,7 @@ import EventEmitter from "events";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader"
 import {DRACOLoader} from "three/examples/jsm/loaders/DRACOLoader"
 import Experience from "../Experience"
+import { publicPath } from "./publicPath.js";
 
 export default class Resources extends EventEmitter{
     constructor(assets){
@@ -25,7 +26,7 @@ export default class Resources extends EventEmitter{
         this.loaders = {};
         this.loaders.gltfloader = new GLTFLoader();
         this.loaders.dracoloader = new DRACOLoader();
-        this.loaders.dracoloader.setDecoderPath("/draco/");
+        this.loaders.dracoloader.setDecoderPath(publicPath("draco") + "/");
         this.loaders.gltfloader.setDRACOLoader(this.loaders.dracoloader)
 
     }

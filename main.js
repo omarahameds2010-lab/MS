@@ -3,8 +3,15 @@ import "./mostafa.css";
 import Experience from "./Experience/Experience.js";
 import Facts from "./Facts.js";
 import { shuffleArray, factTittles, docTitles } from "./Facts.js";
+import { publicPath } from "./Experience/Utils/publicPath.js";
 
 const experience = new Experience(document.querySelector(".experience-canvas"));
+
+// Resolve gallery image paths against the configured base (works under /MS/).
+document.querySelectorAll("img[data-mp-src]").forEach((img) => {
+    const rel = img.getAttribute("data-mp-src");
+    if (rel) img.src = publicPath(rel);
+});
 
 // Expose the ASScroll instance so overlays/lightbox can lock page scrolling
 window.__mpGetAScroll = () => {

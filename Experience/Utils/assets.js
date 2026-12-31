@@ -1,12 +1,14 @@
+import { publicPath } from "./publicPath.js";
+
 export default [
     {
         name: "room",
         type: "glbModel",
-        path: "/models/Portfolio.glb"
+        path: publicPath("models/Portfolio.glb")
     },
     {
         name: "screen",
         type: "videoTexture",
-        path: "/textures/kda.mp4",
+        path: publicPath("textures/kda.mp4"),
     }
 ];
